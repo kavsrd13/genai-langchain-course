@@ -1,0 +1,10 @@
+=== # Demo D4.3: Chain-of-Thought Reasoning on Multi-Step Refunds ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+Step 1: Identify the original item price ($120.00) and confirm purchase is within the 30-day return window (12 days < 30 days).
+Step 2: Apply the 15% promotional discount that was originally paid: $120.00 * (1 - 0.15) = $102.00 net paid.
+Step 3: Because the item arrived damaged, waive the $8.00 return shipping fee.
+Final Answer: Issue a full refund of $102.00 to the original payment method.

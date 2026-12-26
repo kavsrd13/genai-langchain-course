@@ -1,0 +1,61 @@
+id,text,label
+MSG-001,The server maintenance window is Sunday 2:00 AM - 4:00 AM UTC; no action needed.,ham
+MSG-002,Notice: Unclaimed inheritance funds await your confirmation.,spam
+MSG-003,I left the spare house keys under the blue flower pot by the side door.,ham
+MSG-004,Lowest mortgage rates in history! Refinance today and save $600/month guaranteed.,spam
+MSG-005,Winner alert: Your mobile number matched our weekly sweepstakes draw!,spam
+MSG-006,Flash giveaway! Forward this message to 5 friends to unlock a $500 reward.,spam
+MSG-007,Can you double-check whether order #1045 includes the USB-C charging cable?,ham
+MSG-008,The pull request passed all 42 pytest checks and is ready for review.,ham
+MSG-009,Reminder: Our dentist appointment is scheduled for Thursday at 3:00 PM.,ham
+MSG-010,Alert: Your cloud storage is full and files will be deleted. Upgrade via unknown-link.example,spam
+MSG-011,Your crypto wallet requires urgent KYC synchronization to avoid permanent freeze.,spam
+MSG-012,Northwind Retail: Your return for order #1039 has been received. Refund issued in 3-5 days.,ham
+MSG-013,Your Northwind Retail order #1042 has shipped and is expected to arrive tomorrow.,ham
+MSG-014,Flight UA412 is on time and departing from Gate B14 at 5:45 PM.,ham
+MSG-015,"Hi team, feel free to review the Q3 product roadmap before tomorrow's 10am sync.",ham
+MSG-016,Here is the Python notebook from today's LangChain workshop—enjoy!,ham
+MSG-017,"Make $5,000 a week working from home! No experience needed. Click here to start today.",spam
+MSG-018,Pre-approved platinum credit card with 0% APR forever. Confirm DOB now.,spam
+MSG-019,Your two-factor authentication code is 492817. Do not share it with anyone.,ham
+MSG-020,You have won 2 free VIP concert tickets! Text CLAIM to 88421 within 10 minutes.,spam
+MSG-021,Exclusive VIP casino bonus: 500 free spins on signup today!,spam
+MSG-022,"Claim your complimentary vacation voucher worth $1,500! Call 1-800-555-0199 now.",spam
+MSG-023,See you at the Northwind customer workshop on Wednesday morning!,ham
+MSG-024,Lose 20 pounds in 7 days with this miracle berry extract. Order now!,spam
+MSG-025,Great job on the presentation today! The client loved the live demo.,ham
+MSG-026,Special insider stock tip guaranteed to 10x by Friday. Join private group!,spam
+MSG-027,"CONGRATULATIONS! You have been selected to WIN a $1,000 Northwind gift card. Click here to claim now!",spam
+MSG-028,"Hi Alex, I updated the pricing table in the spreadsheet. Let me know if it looks right.",ham
+MSG-029,Your streaming subscription payment failed; update billing at billing-check.example,spam
+MSG-030,The warranty replacement keyboard will ship via Express Courier tomorrow morning.,ham
+MSG-031,Complimentary luxury cruise for two—just pay port taxes at link below!,spam
+MSG-032,Reply STOP or win a bonus mystery box valued at $300!,spam
+MSG-033,Could you pick up milk and coffee beans on your way home?,ham
+MSG-034,Free gift waiting at checkout! Complete our 30-second survey to unlock.,spam
+MSG-035,Mom called to ask if we are hosting Thanksgiving dinner this year.,ham
+MSG-036,You are today's lucky visitor #1000! Tap to spin the prize wheel.,spam
+MSG-037,Can you please share the link to the updated onboarding slides?,ham
+MSG-038,Your library book 'Designing Data-Intensive Applications' is due back on Friday.,ham
+MSG-039,"Hey Sarah, are we still meeting for lunch at 12:30 near the office?",ham
+MSG-040,Our annual company town hall starts in 15 minutes in Main Auditorium B.,ham
+MSG-041,Earn passive income effortlessly with our AI trading bot. 400% monthly returns!,spam
+MSG-042,Please remember to submit your quarterly travel expenses by Friday afternoon.,ham
+MSG-043,"Weather forecast says heavy rain tonight, so bring an umbrella.",ham
+MSG-044,URGENT: Your bank account has been suspended. Verify your PIN immediately at http://verify-now.example,spam
+MSG-045,Attention homeowner: Government solar grant expires midnight. Register immediately.,spam
+MSG-046,"Happy birthday, Dad! Hope you have a wonderful dinner tonight.",ham
+MSG-047,Exclusive deal: 90% OFF designer watches! Buy now before stock runs out!,spam
+MSG-048,Thanks for sending the invoice! Finance confirmed payment was processed this morning.,ham
+MSG-049,Let's grab coffee after the gym if you're free around 6 PM.,ham
+MSG-050,Meeting notes and action items from the engineering standup are attached.,ham
+MSG-051,Final notice: Your package delivery failed. Pay $2.99 redelivery fee at http://parcel-fix.example,spam
+MSG-052,Congrats on finishing the marathon! How are your legs feeling today?,ham
+MSG-053,Hot singles in your area want to meet tonight! Click to view profiles.,spam
+MSG-054,Act fast! Prescription meds delivered discreetly without a doctor visit.,spam
+MSG-055,We noticed suspicious activity on your tax refund. Submit SSN to release funds.,spam
+MSG-056,Double your deposit in 24 hours! Limited VIP slots available.,spam
+MSG-057,Thank you for contacting Northwind Support. Ticket #T-104 is assigned to Priya.,ham
+MSG-058,FREE iPhone 16 Pro! Limited offer ends tonight. Reply YES to claim your prize.,spam
+MSG-059,"Get instant loan approval up to $25,000 with zero credit check. Apply now!",spam
+MSG-060,We offer a 30-day return window on all Northwind electronics with your receipt.,ham

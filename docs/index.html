@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GenAI: LLMs, LangChain Agents &amp; RAG — Student Exercises</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --border: #e2e8f0; --primary: #2563eb; --primary-dark: #1d4ed8; --teal: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.55;
+    }
+    header.hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #ffffff; padding: 48px 24px 40px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
+      padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; margin-bottom: 12px;
+    }
+    header.hero h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 3.2vw, 2.5rem); }
+    header.hero p { margin: 0; max-width: 760px; color: #dbeafe; font-size: 1.05rem; }
+    .hero-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .hero-links a {
+      padding: 9px 16px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px;
+      background: #ffffff; color: #0f172a;
+    }
+    .hero-links a.outline { background: transparent; color: #ffffff; border: 1px solid rgba(255,255,255,0.45); }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+      margin: 24px 0 8px; padding: 14px 16px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 12px;
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .filter-btn {
+      border: 1px solid var(--border); background: #f1f5f9; color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+    .search-input {
+      padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; min-width: 240px; font-size: 14px;
+    }
+    .module-section { margin: 28px 0; }
+    .module-header { margin-bottom: 14px; }
+    .module-tag {
+      display: inline-block; background: #dbeafe; color: #1e40af; font-weight: 700;
+      padding: 2px 10px; border-radius: 6px; font-size: 12px; margin-bottom: 6px;
+    }
+    .module-header h2 { margin: 0 0 4px; font-size: 1.35rem; }
+    .module-summary { margin: 0; color: var(--muted); font-size: 0.96rem; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .pill { font-size: 12px; font-weight: 600; padding: 2px 9px; border-radius: 999px; }
+    .pill-lab { background: #ecfeff; color: var(--teal); border: 1px solid #99f6e4; }
+    .pill-time { background: #f1f5f9; color: var(--muted); }
+    .card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .card p { margin: 0 0 16px; color: var(--muted); font-size: 0.92rem; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px;
+      border-radius: 7px; display: inline-block;
+    }
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #f1f5f9; color: var(--ink); border: 1px solid var(--border); }
+    .btn-ghost { color: var(--muted); border: 1px solid var(--border); }
+    .demo-drawer {
+      margin-top: 12px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 16px;
+    }
+    .demo-drawer summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink); }
+    .demo-list { margin: 10px 0 4px; padding-left: 20px; }
+    .demo-list li { margin: 6px 0; font-size: 14px; }
+    .demo-list a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .demo-list a:hover { text-decoration: underline; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .quickstart {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; margin: 28px 0 44px;
+    }
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px;
+    }
+    footer { text-align: center; padding: 24px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">16-Hour Course &middot; Northwind Retail HelpDesk Assistant</div>
+      <h1>GenAI: LLMs, LangChain Agents &amp; RAG</h1>
+      <p>Interactive student exercise pages, complete solution notebooks, and executed instructor demos covering classical ML through LangChain LCEL, LangGraph multi-agent supervisors, and Chroma/FAISS RAG.</p>
+      <div class="hero-links">
+        <a href="https://github.com/kavsrd13/genai-langchain-course" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="outline" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/README.md" target="_blank" rel="noopener">Setup Guide (README)</a>
+        <a class="outline" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/instructor_guide/demo_scripts.md" target="_blank" rel="noopener">Instructor Scripts</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filter-pills" id="filters">
+        <button class="filter-btn active" data-filter="ALL">All Modules (18 Exercises)</button>
+        <button class="filter-btn" data-filter="M1">M1</button>
+        <button class="filter-btn" data-filter="M2">M2</button>
+        <button class="filter-btn" data-filter="M3">M3</button>
+        <button class="filter-btn" data-filter="M4">M4</button>
+        <button class="filter-btn" data-filter="M5">M5</button>
+        <button class="filter-btn" data-filter="M6">M6</button>
+        <button class="filter-btn" data-filter="M7">M7</button>
+      </div>
+      <input class="search-input" id="searchBox" type="search" placeholder="Search exercises (e.g. RAG, Chroma, agent)..." />
+    </div>
+
+    
+        <section class="module-section" data-module="M1">
+          <div class="module-header">
+            <div>
+              <span class="module-tag">M1</span>
+              <h2>Module 1: Evolution of AI (1 hr)</h2>
+              <p class="module-summary">Compare rule-based heuristics, classical scikit-learn models, and LLM prompts on real spam/ham edge cases.</p>
+            </div>
+          </div>
+          <div class="grid">
+            
+            <article class="card lab-card" data-module="M1" data-text="l1: rules vs ml vs llm comparison compare rules, tf-idf + logisticregression, and an llm on 10 messages.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">15 min</span>
+              </div>
+              <h3>L1: Rules vs ML vs LLM Comparison</h3>
+              <p>Compare rules, TF-IDF + LogisticRegression, and an LLM on 10 messages.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L1_spam_comparison.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L1_spam_comparison.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L1_spam_comparison.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+          </div>
+          <details class="demo-drawer">
+            <summary>Instructor Demos for M1 (1 executed notebooks with charts & outputs)</summary>
+            <ul class="demo-list">
+              <li><a href="demos/M1_evolution_of_ai/D1_1_spam_detection.html">D1.1 Spam Detection Three Ways</a> <span class="muted">(Instructor Demo HTML)</span></li>
+            </ul>
+          </details>
+        </section>
+        <section class="module-section" data-module="M2">
+          <div class="module-header">
+            <div>
+              <span class="module-tag">M2</span>
+              <h2>Module 2: ML Paradigms (1.5 hr)</h2>
+              <p class="module-summary">Supervised churn classification, unsupervised K-Means segmentation, RL multi-armed bandits, and joblib lifecycle.</p>
+            </div>
+          </div>
+          <div class="grid">
+            
+            <article class="card lab-card" data-module="M2" data-text="l2: ml classifier lifecycle train, evaluate, save with joblib, reload, and predict on 5 new customer rows.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">30 min</span>
+              </div>
+              <h3>L2: ML Classifier Lifecycle</h3>
+              <p>Train, evaluate, save with joblib, reload, and predict on 5 new customer rows.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L2_ml_classifier_lifecycle.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L2_ml_classifier_lifecycle.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L2_ml_classifier_lifecycle.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+          </div>
+          <details class="demo-drawer">
+            <summary>Instructor Demos for M2 (4 executed notebooks with charts & outputs)</summary>
+            <ul class="demo-list">
+              <li><a href="demos/M2_ml_paradigms/D2_1_supervised_churn.html">D2.1 Supervised Churn Classification</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M2_ml_paradigms/D2_2_unsupervised_kmeans.html">D2.2 Unsupervised K-Means &amp; Elbow Plot</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M2_ml_paradigms/D2_3_rl_bandit.html">D2.3 Reinforcement Learning Multi-Armed Bandit</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M2_ml_paradigms/D2_4_ml_lifecycle.html">D2.4 End-to-End ML Lifecycle (joblib)</a> <span class="muted">(Instructor Demo HTML)</span></li>
+            </ul>
+          </details>
+        </section>
+        <section class="module-section" data-module="M3">
+          <div class="module-header">
+            <div>
+              <span class="module-tag">M3</span>
+              <h2>Module 3: GenAI &amp; LLMs (2.5 hr)</h2>
+              <p class="module-summary">Tokenization (tiktoken + HF), sentence embeddings, DistilBERT attention heatmaps, hosted vs Ollama, and temperature.</p>
+            </div>
+          </div>
+          <div class="grid">
+            
+            <article class="card lab-card" data-module="M3" data-text="l3.1: token counting &amp; cost estimation count tokens for 5 prompts and estimate usd cost from pricing config.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">15 min</span>
+              </div>
+              <h3>L3.1: Token Counting &amp; Cost Estimation</h3>
+              <p>Count tokens for 5 prompts and estimate USD cost from pricing config.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L3_1_token_counting_and_cost.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L3_1_token_counting_and_cost.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L3_1_token_counting_and_cost.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M3" data-text="l3.2: semantic faq search find the top 3 most similar faqs using local sentence embeddings.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">20 min</span>
+              </div>
+              <h3>L3.2: Semantic FAQ Search</h3>
+              <p>Find the top 3 most similar FAQs using local sentence embeddings.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L3_2_faq_semantic_search.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L3_2_faq_semantic_search.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L3_2_faq_semantic_search.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M3" data-text="l3.3: model comparison table benchmark two llm configurations on 5 prompts and record latency.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">20 min</span>
+              </div>
+              <h3>L3.3: Model Comparison Table</h3>
+              <p>Benchmark two LLM configurations on 5 prompts and record latency.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L3_3_model_comparison.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L3_3_model_comparison.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L3_3_model_comparison.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+          </div>
+          <details class="demo-drawer">
+            <summary>Instructor Demos for M3 (5 executed notebooks with charts & outputs)</summary>
+            <ul class="demo-list">
+              <li><a href="demos/M3_genai_llms/D3_1_tokenization.html">D3.1 Tokenization (tiktoken &amp; HuggingFace)</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M3_genai_llms/D3_2_embeddings.html">D3.2 Embeddings &amp; 2-D PCA Projection</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M3_genai_llms/D3_3_attention.html">D3.3 Self-Attention Heatmap (DistilBERT)</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M3_genai_llms/D3_4_hosted_vs_opensource.html">D3.4 Hosted vs Open-Source (Ollama)</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M3_genai_llms/D3_5_temperature.html">D3.5 Temperature Effects (0.0 vs 0.7 vs 1.2)</a> <span class="muted">(Instructor Demo HTML)</span></li>
+            </ul>
+          </details>
+        </section>
+        <section class="module-section" data-module="M4">
+          <div class="module-header">
+            <div>
+              <span class="module-tag">M4</span>
+              <h2>Module 4: Prompt Engineering (2.5 hr)</h2>
+              <p class="module-summary">Zero-shot vs few-shot, persona + context, chain-of-thought math reasoning, Pydantic JSON output, and enterprise use cases.</p>
+            </div>
+          </div>
+          <div class="grid">
+            
+            <article class="card lab-card" data-module="M4" data-text="l4.1: reusable prompt library build persona, few-shot, and chain-of-thought chatprompttemplate templates.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">25 min</span>
+              </div>
+              <h3>L4.1: Reusable Prompt Library</h3>
+              <p>Build persona, few-shot, and chain-of-thought ChatPromptTemplate templates.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L4_1_prompt_library.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L4_1_prompt_library.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L4_1_prompt_library.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M4" data-text="l4.2: json ticket summarisation summarise 5 support tickets into a strict pydantic json schema.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">20 min</span>
+              </div>
+              <h3>L4.2: JSON Ticket Summarisation</h3>
+              <p>Summarise 5 support tickets into a strict Pydantic JSON schema.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L4_2_ticket_json_summary.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L4_2_ticket_json_summary.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L4_2_ticket_json_summary.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M4" data-text="l4.3: context-grounded q&amp;a answer strictly from context and reply &#x27;i don&#x27;t know&#x27; when missing.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">20 min</span>
+              </div>
+              <h3>L4.3: Context-Grounded Q&amp;A</h3>
+              <p>Answer strictly from context and reply &#x27;I don&#x27;t know&#x27; when missing.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L4_3_grounded_qa.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L4_3_grounded_qa.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L4_3_grounded_qa.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+          </div>
+          <details class="demo-drawer">
+            <summary>Instructor Demos for M4 (5 executed notebooks with charts & outputs)</summary>
+            <ul class="demo-list">
+              <li><a href="demos/M4_prompt_engineering/D4_1_zeroshot_vs_fewshot.html">D4.1 Zero-Shot vs Few-Shot Classification</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M4_prompt_engineering/D4_2_persona_context.html">D4.2 Persona &amp; Policy Context</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M4_prompt_engineering/D4_3_chain_of_thought.html">D4.3 Chain-of-Thought Refund Math</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M4_prompt_engineering/D4_4_structured_json.html">D4.4 Structured JSON with Pydantic</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M4_prompt_engineering/D4_5_use_cases.html">D4.5 Core GenAI Use Cases</a> <span class="muted">(Instructor Demo HTML)</span></li>
+            </ul>
+          </details>
+        </section>
+        <section class="module-section" data-module="M5">
+          <div class="module-header">
+            <div>
+              <span class="module-tag">M5</span>
+              <h2>Module 5: LangChain &amp; HelpDesk UI (3 hr)</h2>
+              <p class="module-summary">ChatPromptTemplate, LCEL chains with output parsers, multi-turn conversation memory, and the Streamlit HelpDesk chat app.</p>
+            </div>
+          </div>
+          <div class="grid">
+            
+            <article class="card lab-card" data-module="M5" data-text="l5.1: lcel ticket triage chain build prompt | llm.with_structured_output(ticketclassification).">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">25 min</span>
+              </div>
+              <h3>L5.1: LCEL Ticket Triage Chain</h3>
+              <p>Build prompt | llm.with_structured_output(TicketClassification).</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L5_1_lcel_triage_chain.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L5_1_lcel_triage_chain.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L5_1_lcel_triage_chain.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M5" data-text="l5.2: multi-turn conversation memory add runnablewithmessagehistory to remember customer name and order.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">20 min</span>
+              </div>
+              <h3>L5.2: Multi-Turn Conversation Memory</h3>
+              <p>Add RunnableWithMessageHistory to remember customer name and order.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L5_2_conversation_memory.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L5_2_conversation_memory.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L5_2_conversation_memory.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M5" data-text="l5.3: streamlit helpdesk chat app verify apps/helpdesk_chat/app.py end-to-end with streamlit apptest.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">35 min</span>
+              </div>
+              <h3>L5.3: Streamlit HelpDesk Chat App</h3>
+              <p>Verify apps/helpdesk_chat/app.py end-to-end with Streamlit AppTest.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L5_3_streamlit_helpdesk_app.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L5_3_streamlit_helpdesk_app.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L5_3_streamlit_helpdesk_app.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+          </div>
+          <details class="demo-drawer">
+            <summary>Instructor Demos for M5 (4 executed notebooks with charts & outputs)</summary>
+            <ul class="demo-list">
+              <li><a href="demos/M5_langchain/D5_1_model_and_prompts.html">D5.1 Model Wrapper &amp; ChatPromptTemplate</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M5_langchain/D5_2_lcel_triage.html">D5.2 LCEL Triage Chain</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M5_langchain/D5_3_conversation_memory.html">D5.3 Conversation Memory</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M5_langchain/D5_4_streamlit_helpdesk.html">D5.4 Streamlit HelpDesk Chat Preview</a> <span class="muted">(Instructor Demo HTML)</span></li>
+            </ul>
+          </details>
+        </section>
+        <section class="module-section" data-module="M6">
+          <div class="module-header">
+            <div>
+              <span class="module-tag">M6</span>
+              <h2>Module 6: Agents &amp; Multi-Agent LangGraph (2.5 hr)</h2>
+              <p class="module-summary">Plain LLM vs tool-calling agents, custom @tool schemas, visible intermediate steps, and LangGraph supervisor routing.</p>
+            </div>
+          </div>
+          <div class="grid">
+            
+            <article class="card lab-card" data-module="M6" data-text="l6.1: custom @tool functions write two typed, documented @tool functions for orders and refunds.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">20 min</span>
+              </div>
+              <h3>L6.1: Custom @tool Functions</h3>
+              <p>Write two typed, documented @tool functions for orders and refunds.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L6_1_custom_tools.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L6_1_custom_tools.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L6_1_custom_tools.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M6" data-text="l6.2: build the helpdesk agent create an agent with create_agent() and 3 northwind tools.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">30 min</span>
+              </div>
+              <h3>L6.2: Build the HelpDesk Agent</h3>
+              <p>Create an agent with create_agent() and 3 Northwind tools.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L6_2_helpdesk_agent.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L6_2_helpdesk_agent.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L6_2_helpdesk_agent.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M6" data-text="l6.3: agent edge-case stress test test 5 tricky prompts (ambiguous, out-of-scope, multi-step) and log behavior.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">15 min</span>
+              </div>
+              <h3>L6.3: Agent Edge-Case Stress Test</h3>
+              <p>Test 5 tricky prompts (ambiguous, out-of-scope, multi-step) and log behavior.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L6_3_agent_edge_cases.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L6_3_agent_edge_cases.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L6_3_agent_edge_cases.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+          </div>
+          <details class="demo-drawer">
+            <summary>Instructor Demos for M6 (4 executed notebooks with charts & outputs)</summary>
+            <ul class="demo-list">
+              <li><a href="demos/M6_agents/D6_1_llm_vs_agent.html">D6.1 Plain LLM vs Tool-Calling Agent</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M6_agents/D6_2_custom_tools.html">D6.2 Custom HelpDesk Tools</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M6_agents/D6_3_agent_steps.html">D6.3 Visible Agent Intermediate Steps</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M6_agents/D6_4_multiagent_supervisor.html">D6.4 LangGraph Multi-Agent Supervisor</a> <span class="muted">(Instructor Demo HTML)</span></li>
+            </ul>
+          </details>
+        </section>
+        <section class="module-section" data-module="M7">
+          <div class="module-header">
+            <div>
+              <span class="module-tag">M7</span>
+              <h2>Module 7: RAG &amp; Evaluation (3 hr)</h2>
+              <p class="module-summary">Document loaders (PDF + MD), RecursiveCharacterTextSplitter, FAISS vs Chroma, citations, LLM-as-judge eval, and final app.</p>
+            </div>
+          </div>
+          <div class="grid">
+            
+            <article class="card lab-card" data-module="M7" data-text="l7.1: index policies in chroma load pdf/md policies, chunk them, persist in chroma, and query top-3.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">25 min</span>
+              </div>
+              <h3>L7.1: Index Policies in Chroma</h3>
+              <p>Load PDF/MD policies, chunk them, persist in Chroma, and query top-3.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L7_1_chroma_indexing.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L7_1_chroma_indexing.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L7_1_chroma_indexing.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M7" data-text="l7.2: rag q&amp;a with citations build rag q&amp;a returning source citations and &#x27;i don&#x27;t know&#x27; abstention.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">30 min</span>
+              </div>
+              <h3>L7.2: RAG Q&amp;A with Citations</h3>
+              <p>Build RAG Q&amp;A returning source citations and &#x27;I don&#x27;t know&#x27; abstention.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L7_2_rag_qa_citations.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L7_2_rag_qa_citations.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L7_2_rag_qa_citations.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M7" data-text="l7.3: final helpdesk agent + rag app integrate search_policies tool and verify apps/helpdesk_rag/app.py.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">30 min</span>
+              </div>
+              <h3>L7.3: Final HelpDesk Agent + RAG App</h3>
+              <p>Integrate search_policies tool and verify apps/helpdesk_rag/app.py.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L7_3_helpdesk_rag_app.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L7_3_helpdesk_rag_app.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L7_3_helpdesk_rag_app.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+            <article class="card lab-card" data-module="M7" data-text="l7.4 (stretch): chunk size experiment benchmark chunk sizes 200, 450, and 900 on retrieval hit rate@2.">
+              <div class="card-top">
+                <span class="pill pill-lab">Student Exercise</span>
+                <span class="pill pill-time">20 min</span>
+              </div>
+              <h3>L7.4 (Stretch): Chunk Size Experiment</h3>
+              <p>Benchmark chunk sizes 200, 450, and 900 on retrieval Hit Rate@2.</p>
+              <div class="card-actions">
+                <a class="btn btn-primary" href="labs/starter/L7_4_chunk_size_experiment.html">Open Exercise (HTML)</a>
+                <a class="btn btn-secondary" href="labs/solutions/L7_4_chunk_size_experiment.html">Solution (HTML)</a>
+                <a class="btn btn-ghost" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/labs/starter/L7_4_chunk_size_experiment.ipynb" target="_blank" rel="noopener">.ipynb</a>
+              </div>
+            </article>
+          </div>
+          <details class="demo-drawer">
+            <summary>Instructor Demos for M7 (5 executed notebooks with charts & outputs)</summary>
+            <ul class="demo-list">
+              <li><a href="demos/M7_rag/D7_1_no_rag_vs_rag.html">D7.1 Without RAG vs With RAG</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M7_rag/D7_2_loaders_and_splitting.html">D7.2 Loaders &amp; Text Splitting</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M7_rag/D7_3_faiss_vs_chroma.html">D7.3 FAISS vs Chroma Comparison</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M7_rag/D7_4_rag_citations.html">D7.4 RAG Chain with Source Citations</a> <span class="muted">(Instructor Demo HTML)</span></li><li><a href="demos/M7_rag/D7_5_rag_evaluation.html">D7.5 RAG Evaluation (Hit Rate &amp; Judge)</a> <span class="muted">(Instructor Demo HTML)</span></li>
+            </ul>
+          </details>
+        </section>
+
+    <section class="quickstart">
+      <h2>Run Locally &amp; Launch the HelpDesk Streamlit Apps</h2>
+      <p>Everything runs locally on Windows, macOS, or Linux with Python 3.11+ (supports OpenAI, Azure OpenAI, Ollama, and zero-key Demo mode).</p>
+<pre>git clone https://github.com/kavsrd13/genai-langchain-course.git
+cd genai-langchain-course
+python -m venv .venv &amp;&amp; pip install -r requirements.txt
+cp .env.example .env
+python data/generate_data.py
+python setup_check.py
+pytest checks/ -v
+
+# Launch Module 5 HelpDesk Chat App or Module 7 Final Agent + RAG App:
+streamlit run apps/helpdesk_chat/app.py
+streamlit run apps/helpdesk_rag/app.py</pre>
+    </section>
+  </main>
+
+  <footer>
+    Northwind Retail HelpDesk Courseware &middot; Built with LangChain, LangGraph, Chroma, FAISS, and Streamlit
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const sections = document.querySelectorAll('.module-section');
+    const cards = document.querySelectorAll('.lab-card');
+    const searchBox = document.getElementById('searchBox');
+    let activeMod = 'ALL';
+
+    function applyFilters() {
+      const q = searchBox.value.trim().toLowerCase();
+      sections.forEach(sec => {
+        const mod = sec.dataset.module;
+        const modMatch = (activeMod === 'ALL' || mod === activeMod);
+        let visibleCards = 0;
+        sec.querySelectorAll('.lab-card').forEach(card => {
+          const textMatch = !q || card.dataset.text.includes(q);
+          const show = modMatch && textMatch;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visibleCards++;
+        });
+        sec.style.display = (modMatch && (visibleCards > 0 || !q)) ? 'block' : 'none';
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeMod = btn.dataset.filter;
+        applyFilters();
+      });
+    });
+    searchBox.addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>

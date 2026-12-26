@@ -1,0 +1,13 @@
+=== # Demo D5.4: Streamlit HelpDesk Chat App (M5 Milestone) ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+2026-12-26 20:13:30.227 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+Testing Streamlit app: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\apps\helpdesk_chat\app.py
+Assistant reply: Of course! Your name is Maya, and we are checking on your order #1042.
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\apps\helpdesk_chat\app.py:81: LangChainDeprecationWarning: RunnableWithMessageHistory is deprecated. Use LangGraph's built-in persistence instead.
+  chain_with_history = build_helpdesk_chain(st.session_state.history_store)
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\apps\helpdesk_chat\chain.py:40: LangChainDeprecationWarning: The class `InMemoryChatMessageHistory` was deprecated in LangChain 1.6.4 and will be removed in 2.0.0 See the short-term memory documentation for recommended alternatives: https://docs.langchain.com/oss/python/langchain/short-term-memory
+  store[session_id] = InMemoryChatMessageHistory()

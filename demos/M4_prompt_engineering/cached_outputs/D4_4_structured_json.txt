@@ -1,0 +1,15 @@
+=== # Demo D4.4: Structured JSON Output Validated with Pydantic ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+Validated Pydantic object: TicketTriage(category='Billing', priority='High', summary='Customer contacted Northwind support regarding billing (priority: high).', recommended_action='Verify transaction ledger and issue refund if duplicate charge confirmed.')
+
+As formatted JSON:
+{
+  "category": "Billing",
+  "priority": "High",
+  "summary": "Customer contacted Northwind support regarding billing (priority: high).",
+  "recommended_action": "Verify transaction ledger and issue refund if duplicate charge confirmed."
+}

@@ -1,0 +1,24 @@
+=== # Demo D3.3: Visualizing Self-Attention Weights (DistilBERT) ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\.venv\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+Loading weights:   0%|          | 0/100 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 100/100 [00:00<00:00, 1663.75it/s]
+
+[transformers] [1mDistilBertModel LOAD REPORT[0m from: distilbert-base-uncased
+Key                     | Status     |  | 
+------------------------+------------+--+-
+vocab_layer_norm.weight | UNEXPECTED |  | 
+vocab_layer_norm.bias   | UNEXPECTED |  | 
+vocab_transform.weight  | UNEXPECTED |  | 
+vocab_projector.bias    | UNEXPECTED |  | 
+vocab_transform.bias    | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+C:\Users\kvsrd\AppData\Local\Temp\ipykernel_28680\3566540256.py:26: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()

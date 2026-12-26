@@ -1,0 +1,21 @@
+=== # Demo D4.5: Core GenAI Use Cases (Generation, Summarisation, Q&A) ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+
+========================================================================
+1. Content Generation (Customer Apology Email)
+========================================================================
+Hello from Northwind Retail HelpDesk! I can help you check order statuses, calculate refunds, and explain our shipping, warranty, and return policies.
+
+========================================================================
+2. Summarisation of a Ticket Thread
+========================================================================
+Summary: The customer reported an issue with their recent Northwind Retail order, confirmed their order number, and requested an expedited resolution or refund.
+
+========================================================================
+3. Context-Grounded Q&A
+========================================================================
+Standard shipping takes 3-5 business days and is free on orders over $50; express shipping takes 1-2 business days. (Source: shipping_policy.md)

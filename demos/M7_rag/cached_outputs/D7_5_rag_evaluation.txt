@@ -1,0 +1,40 @@
+=== # Demo D7.5: RAG Evaluation (Retrieval Hit Rate & LLM-as-Judge) ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+C:\Users\kvsrd\AppData\Local\Temp\ipykernel_10292\1184518933.py:4: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+  from langchain_community.document_loaders import PyPDFLoader, TextLoader
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\.venv\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2689.41it/s]
+
+Retrieval Hit Rate@3: 100.0%
+Mean Judge Groundedness: 5.00/5
+                                           question  \
+0  How many days is Northwind's standard return ...   
+1  What is the return shipping fee for change-of...   
+2       When is standard domestic shipping free?...   
+3  What is the cutoff time for same-day express ...   
+4    How long is the standard hardware warranty?...   
+5         Does the warranty cover liquid spills?...   
+6    Does Northwind sell customer personal data?...   
+7  How many PTO days do full-time employees rece...   
+8  What is the minimum corporate password length...   
+9  How many points per dollar do Gold Tier membe...   
+
+                expected_doc  hit@3  judge_score  grounded  
+0          returns_policy.md   True            5      True  
+1          returns_policy.md   True            5      True  
+2         shipping_policy.md   True            5      True  
+3         shipping_policy.md   True            5      True  
+4        warranty_policy.pdf   True            5      True  
+5        warranty_policy.pdf   True            5      True  
+6         privacy_policy.pdf   True            5      True  
+7         hr_leave_policy.md   True            5      True  
+8     it_security_policy.pdf   True            5      True  
+9  loyalty_rewards_policy.md   True            5      True
+
+=== ### Limits of LLM-as-Judge ===

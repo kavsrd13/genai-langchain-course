@@ -1,0 +1,8 @@
+=== # Demo D5.1: LangChain Model Wrapper & ChatPromptTemplate ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+Formatted messages: 2
+Response: Hello from Northwind Retail HelpDesk! I can help you check order statuses, calculate refunds, and explain our shipping, warranty, and return policies.

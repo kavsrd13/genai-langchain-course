@@ -1,0 +1,22 @@
+=== # Demo D3.2: Text Embeddings, Cosine Similarity & 2-D Projection ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\.venv\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2492.53it/s]
+
+      S1    S2    S3    S4    S5    S6
+S1  1.00  0.35  0.13  0.13  0.11  0.00
+S2  0.35  1.00  0.04  0.09  0.13  0.30
+S3  0.13  0.04  1.00  0.44  0.00 -0.00
+S4  0.13  0.09  0.44  1.00  0.03  0.14
+S5  0.11  0.13  0.00  0.03  1.00  0.16
+S6  0.00  0.30 -0.00  0.14  0.16  1.00
+
+--- Cell 4 Output ---
+C:\Users\kvsrd\AppData\Local\Temp\ipykernel_34172\3200415207.py:11: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()

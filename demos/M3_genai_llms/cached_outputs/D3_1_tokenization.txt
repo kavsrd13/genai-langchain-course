@@ -1,0 +1,14 @@
+=== # Demo D3.1: Tokenization with tiktoken & Hugging Face ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\.venv\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+tiktoken (cl100k_base) count: 23
+Tokens: ['North', 'wind', ' Retail', "'s", ' order', ' #', '104', '2', ' ships', ' via', ' North', 'wind', ' Express', ' —', ' refund', ' processing', ' takes', ' ', '3', '-']
+
+--- Cell 4 Output ---
+HuggingFace (distilbert-base-uncased) count: 24
+Tokens: ['north', '##wind', 'retail', "'", 's', 'order', '#', '104', '##2', 'ships', 'via', 'north', '##wind', 'express', '—', 'ref', '##und', 'processing', 'takes', '3']

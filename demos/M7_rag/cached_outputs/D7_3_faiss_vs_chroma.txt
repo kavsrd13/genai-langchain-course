@@ -1,0 +1,15 @@
+=== # Demo D7.3: FAISS vs Chroma Vector Store Comparison ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+C:\Users\kvsrd\AppData\Local\Temp\ipykernel_34100\2477634728.py:6: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+  from langchain_community.document_loaders import PyPDFLoader, TextLoader
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\.venv\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1938.27it/s]
+
+FAISS : build=0.538s | query=0.0233s | top1=hr_leave_policy.md
+Chroma: build=1.682s | query=0.0349s | top1=hr_leave_policy.md

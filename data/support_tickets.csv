@@ -1,0 +1,51 @@
+ticket_id,customer_name,order_id,subject,body,category,priority,channel
+T-1001,Maya,1031,Charged twice for order #1031,I checked my credit card statement today and noticed two identical charges for order #1031. Please refund the duplicate charge.,Billing,High,Email
+T-1002,Liam,1032,Invoice needed for order #1032,Can you email me an itemized PDF invoice for order #1032 for my company expense report?,Billing,Medium,Email
+T-1003,Priya,1033,Where is order #1033?,"Order #1033 was supposed to arrive yesterday, and the tracking page hasn't updated in 48 hours. When will it arrive?",Shipping,Medium,Phone
+T-1004,Noah,1034,Delivered to wrong address,"Tracking shows order #1034 was delivered, but nothing is on my porch. Can you check with the carrier?",Shipping,High,Web Chat
+T-1005,Elena,1035,Damaged item in order #1035,My Northwind wireless speaker in order #1035 arrived with a cracked casing and won't power on. How do I return it for a replacement?,Returns & Warranty,High,Web Chat
+T-1006,Marcus,1036,How do I start a return?,I bought headphones in order #1036 10 days ago and want to return them for a refund. Do I pay return shipping?,Returns & Warranty,Low,Web Chat
+T-1007,Chloe,1037,Locked out of Northwind account,I reset my password twice but still cannot log in to view order #1037. Please help unlock my account.,Account,Medium,Email
+T-1008,Ethan,1038,Update loyalty email address,I changed my email address and want to link my previous purchases like order #1038 to my loyalty profile.,Account,Low,Email
+T-1009,Zara,1039,Question about warranty coverage,Does the 1-year warranty cover accidental water spills on the Northwind mechanical keyboard?,General,Low,Mobile App
+T-1010,Daniel,1040,Promo code not applied on #1040,"I entered promo code SAVE15 at checkout for order #1040, but I was billed the full amount of $120.",Billing,High,Email
+T-1011,Maya,1041,Charged twice for order #1041,I checked my credit card statement today and noticed two identical charges for order #1041. Please refund the duplicate charge.,Billing,High,Email
+T-1012,Liam,1042,Invoice needed for order #1042,Can you email me an itemized PDF invoice for order #1042 for my company expense report?,Billing,Medium,Email
+T-1013,Priya,1043,Where is order #1043?,"Order #1043 was supposed to arrive yesterday, and the tracking page hasn't updated in 48 hours. When will it arrive?",Shipping,Medium,Web Chat
+T-1014,Noah,1044,Delivered to wrong address,"Tracking shows order #1044 was delivered, but nothing is on my porch. Can you check with the carrier?",Shipping,High,Web Chat
+T-1015,Elena,1045,Damaged item in order #1045,My Northwind wireless speaker in order #1045 arrived with a cracked casing and won't power on. How do I return it for a replacement?,Returns & Warranty,High,Email
+T-1016,Marcus,1046,How do I start a return?,I bought headphones in order #1046 10 days ago and want to return them for a refund. Do I pay return shipping?,Returns & Warranty,Low,Web Chat
+T-1017,Chloe,1047,Locked out of Northwind account,I reset my password twice but still cannot log in to view order #1047. Please help unlock my account.,Account,Medium,Mobile App
+T-1018,Ethan,1048,Update loyalty email address,I changed my email address and want to link my previous purchases like order #1048 to my loyalty profile.,Account,Low,Web Chat
+T-1019,Zara,1049,Question about warranty coverage,Does the 1-year warranty cover accidental water spills on the Northwind mechanical keyboard?,General,Low,Mobile App
+T-1020,Daniel,1030,Promo code not applied on #1030,"I entered promo code SAVE15 at checkout for order #1030, but I was billed the full amount of $120.",Billing,High,Phone
+T-1021,Maya,1031,Charged twice for order #1031,I checked my credit card statement today and noticed two identical charges for order #1031. Please refund the duplicate charge.,Billing,High,Email
+T-1022,Liam,1032,Invoice needed for order #1032,Can you email me an itemized PDF invoice for order #1032 for my company expense report?,Billing,Medium,Web Chat
+T-1023,Priya,1033,Where is order #1033?,"Order #1033 was supposed to arrive yesterday, and the tracking page hasn't updated in 48 hours. When will it arrive?",Shipping,Medium,Mobile App
+T-1024,Noah,1034,Delivered to wrong address,"Tracking shows order #1034 was delivered, but nothing is on my porch. Can you check with the carrier?",Shipping,High,Phone
+T-1025,Elena,1035,Damaged item in order #1035,My Northwind wireless speaker in order #1035 arrived with a cracked casing and won't power on. How do I return it for a replacement?,Returns & Warranty,High,Phone
+T-1026,Marcus,1036,How do I start a return?,I bought headphones in order #1036 10 days ago and want to return them for a refund. Do I pay return shipping?,Returns & Warranty,Low,Web Chat
+T-1027,Chloe,1037,Locked out of Northwind account,I reset my password twice but still cannot log in to view order #1037. Please help unlock my account.,Account,Medium,Web Chat
+T-1028,Ethan,1038,Update loyalty email address,I changed my email address and want to link my previous purchases like order #1038 to my loyalty profile.,Account,Low,Phone
+T-1029,Zara,1039,Question about warranty coverage,Does the 1-year warranty cover accidental water spills on the Northwind mechanical keyboard?,General,Low,Email
+T-1030,Daniel,1040,Promo code not applied on #1040,"I entered promo code SAVE15 at checkout for order #1040, but I was billed the full amount of $120.",Billing,High,Email
+T-1031,Maya,1041,Charged twice for order #1041,I checked my credit card statement today and noticed two identical charges for order #1041. Please refund the duplicate charge.,Billing,High,Mobile App
+T-1032,Liam,1042,Invoice needed for order #1042,Can you email me an itemized PDF invoice for order #1042 for my company expense report?,Billing,Medium,Email
+T-1033,Priya,1043,Where is order #1043?,"Order #1043 was supposed to arrive yesterday, and the tracking page hasn't updated in 48 hours. When will it arrive?",Shipping,Medium,Phone
+T-1034,Noah,1044,Delivered to wrong address,"Tracking shows order #1044 was delivered, but nothing is on my porch. Can you check with the carrier?",Shipping,High,Phone
+T-1035,Elena,1045,Damaged item in order #1045,My Northwind wireless speaker in order #1045 arrived with a cracked casing and won't power on. How do I return it for a replacement?,Returns & Warranty,High,Phone
+T-1036,Marcus,1046,How do I start a return?,I bought headphones in order #1046 10 days ago and want to return them for a refund. Do I pay return shipping?,Returns & Warranty,Low,Email
+T-1037,Chloe,1047,Locked out of Northwind account,I reset my password twice but still cannot log in to view order #1047. Please help unlock my account.,Account,Medium,Mobile App
+T-1038,Ethan,1048,Update loyalty email address,I changed my email address and want to link my previous purchases like order #1048 to my loyalty profile.,Account,Low,Email
+T-1039,Zara,1049,Question about warranty coverage,Does the 1-year warranty cover accidental water spills on the Northwind mechanical keyboard?,General,Low,Mobile App
+T-1040,Daniel,1030,Promo code not applied on #1030,"I entered promo code SAVE15 at checkout for order #1030, but I was billed the full amount of $120.",Billing,High,Email
+T-1041,Maya,1031,Charged twice for order #1031,I checked my credit card statement today and noticed two identical charges for order #1031. Please refund the duplicate charge.,Billing,High,Phone
+T-1042,Liam,1032,Invoice needed for order #1032,Can you email me an itemized PDF invoice for order #1032 for my company expense report?,Billing,Medium,Phone
+T-1043,Priya,1033,Where is order #1033?,"Order #1033 was supposed to arrive yesterday, and the tracking page hasn't updated in 48 hours. When will it arrive?",Shipping,Medium,Web Chat
+T-1044,Noah,1034,Delivered to wrong address,"Tracking shows order #1034 was delivered, but nothing is on my porch. Can you check with the carrier?",Shipping,High,Email
+T-1045,Elena,1035,Damaged item in order #1035,My Northwind wireless speaker in order #1035 arrived with a cracked casing and won't power on. How do I return it for a replacement?,Returns & Warranty,High,Email
+T-1046,Marcus,1036,How do I start a return?,I bought headphones in order #1036 10 days ago and want to return them for a refund. Do I pay return shipping?,Returns & Warranty,Low,Web Chat
+T-1047,Chloe,1037,Locked out of Northwind account,I reset my password twice but still cannot log in to view order #1037. Please help unlock my account.,Account,Medium,Phone
+T-1048,Ethan,1038,Update loyalty email address,I changed my email address and want to link my previous purchases like order #1038 to my loyalty profile.,Account,Low,Email
+T-1049,Zara,1039,Question about warranty coverage,Does the 1-year warranty cover accidental water spills on the Northwind mechanical keyboard?,General,Low,Web Chat
+T-1050,Daniel,1040,Promo code not applied on #1040,"I entered promo code SAVE15 at checkout for order #1040, but I was billed the full amount of $120.",Billing,High,Email

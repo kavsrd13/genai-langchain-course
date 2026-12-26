@@ -1,0 +1,19 @@
+=== # Demo D6.3: Tool-Calling Agent with Visible Intermediate Steps ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+[HUMAN] Check order 1042 and calculate a refund for a $120 item returned after 10 days.
+[AI -> TOOL_CALL] get_order_status({'order_id': '1042'})
+[TOOL (get_order_status)] Order #1042 for Maya Patel: Status=In Transit, Carrier=Northwind Express, Tracking=NWE-88421042, Estimated Delivery=2026-12-28, Items=[Northwind Studio Bluetooth Speaker (x1), Braided USB-C Cable (2m) (x1)], Total=$138.00.
+[AI -> TOOL_CALL] calculate_refund({'amount': 120.0, 'days_since_purchase': 10})
+[TOOL (calculate_refund)] Eligible for card refund of $112.00 (standard 30-day return ($8.00 return shipping deducted)).
+[AI -> TOOL_CALL] search_faq({'query': 'Check order 1042 and calculate a refund for a $120 item returned after 10 days.'})
+[TOOL (search_faq)] FAQ (returns): What is Northwind Retail's return window? -> Unused items in original packaging can be returned within 30 days of delivery. Damaged items get free return shipping; change-of-mind returns have an $8.00 fee unless Gold Tier.
+[AI] Based on our Northwind Retail systems:
+- get_order_status: Order #1042 for Maya Patel: Status=In Transit, Carrier=Northwind Express, Tracking=NWE-88421042, Estimated Delivery=2026-12-28, Items=[Northwind Studio Bluetooth Speaker (x1), Braided USB-C Cable (2m) (x1)], Total=$138.00.
+- calculate_refund: Eligible for card refund of $112.00 (standard 30-day return ($8.00 return shipping deducted)).
+- search_faq: FAQ (returns): What is Northwind Retail's return window? -> Unused items in original packaging can be returned within 30 days of delivery. Damaged items get free return shipping; change-of-mind returns have an $8.00 fee unless Gold Tier.
+
+Let me know if you need any additional help with your order or policy question!

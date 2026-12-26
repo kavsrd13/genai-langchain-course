@@ -1,0 +1,124 @@
+{
+  "orders": [
+    {
+      "order_id": "1042",
+      "customer_name": "Maya Patel",
+      "items": [
+        {
+          "sku": "NW-SPK-01",
+          "name": "Northwind Studio Bluetooth Speaker",
+          "qty": 1,
+          "price": 120.0
+        },
+        {
+          "sku": "NW-CBL-03",
+          "name": "Braided USB-C Cable (2m)",
+          "qty": 1,
+          "price": 18.0
+        }
+      ],
+      "total_amount": 138.0,
+      "order_date": "2026-12-22",
+      "status": "In Transit",
+      "carrier": "Northwind Express",
+      "tracking_number": "NWE-88421042",
+      "estimated_delivery": "2026-12-28",
+      "delivered_date": null
+    },
+    {
+      "order_id": "1043",
+      "customer_name": "Liam Chen",
+      "items": [
+        {
+          "sku": "NW-KBD-09",
+          "name": "Northwind Tactile Mechanical Keyboard",
+          "qty": 1,
+          "price": 149.0
+        }
+      ],
+      "total_amount": 149.0,
+      "order_date": "2026-12-12",
+      "status": "Delivered",
+      "carrier": "UPS Ground",
+      "tracking_number": "1Z999AA1012345",
+      "estimated_delivery": "2026-12-16",
+      "delivered_date": "2026-12-15"
+    },
+    {
+      "order_id": "1044",
+      "customer_name": "Priya Nair",
+      "items": [
+        {
+          "sku": "NW-HD-04",
+          "name": "Northwind Noise-Canceling Headphones",
+          "qty": 1,
+          "price": 220.0
+        }
+      ],
+      "total_amount": 220.0,
+      "order_date": "2026-12-24",
+      "status": "Processing",
+      "carrier": "Northwind Express",
+      "tracking_number": "PENDING",
+      "estimated_delivery": "2026-12-30",
+      "delivered_date": null
+    },
+    {
+      "order_id": "1045",
+      "customer_name": "Noah Brooks",
+      "items": [
+        {
+          "sku": "NW-MON-27",
+          "name": "Northwind 27-inch 4K USB-C Monitor",
+          "qty": 1,
+          "price": 399.0
+        }
+      ],
+      "total_amount": 399.0,
+      "order_date": "2026-11-10",
+      "status": "Delivered",
+      "carrier": "FedEx Home",
+      "tracking_number": "FX-7710923",
+      "estimated_delivery": "2026-11-15",
+      "delivered_date": "2026-11-14"
+    },
+    {
+      "order_id": "1046",
+      "customer_name": "Elena Rostova",
+      "items": [
+        {
+          "sku": "NW-MSE-02",
+          "name": "Northwind Ergonomic Wireless Mouse",
+          "qty": 2,
+          "price": 45.0
+        }
+      ],
+      "total_amount": 90.0,
+      "order_date": "2026-12-20",
+      "status": "Delayed - Weather Hold",
+      "carrier": "Northwind Express",
+      "tracking_number": "NWE-88421046",
+      "estimated_delivery": "2026-12-29",
+      "delivered_date": null
+    },
+    {
+      "order_id": "1047",
+      "customer_name": "Marcus Vance",
+      "items": [
+        {
+          "sku": "NW-DOCK-1",
+          "name": "Northwind Thunderbolt 4 Dock",
+          "qty": 1,
+          "price": 185.0
+        }
+      ],
+      "total_amount": 185.0,
+      "order_date": "2026-12-18",
+      "status": "Return Initiated",
+      "carrier": "UPS Ground",
+      "tracking_number": "1Z999AA1099881",
+      "estimated_delivery": "2026-12-21",
+      "delivered_date": "2026-12-21"
+    }
+  ]
+}

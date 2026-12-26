@@ -1,0 +1,8 @@
+=== # Demo D2.3: Reinforcement Learning — Epsilon-Greedy Multi-Armed Bandit ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+C:\Users\kvsrd\AppData\Local\Temp\ipykernel_38256\908887331.py:34: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()

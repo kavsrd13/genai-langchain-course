@@ -1,0 +1,34 @@
+=== # Demo D1.1: Spam Detection Three Ways (Rules vs ML vs LLM) ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+Loaded 60 messages: {'ham': 30, 'spam': 30}
+        id                                               text label
+0  MSG-001  The server maintenance window is Sunday 2:00 A...   ham
+1  MSG-002  Notice: Unclaimed inheritance funds await your...  spam
+2  MSG-003  I left the spare house keys under the blue flo...   ham
+3  MSG-004  Lowest mortgage rates in history! Refinance to...  spam
+4  MSG-005  Winner alert: Your mobile number matched our w...  spam
+
+--- Cell 4 Output ---
+Rule-based accuracy: 58.33%
+
+--- Cell 5 Output ---
+Classical ML test accuracy: 61.11%
+
+--- Cell 6 Output ---
+                                             message expected rules    ml  \
+0  Hi team, feel free to check our special offer ...      ham  spam   ham   
+1  We noticed suspicious activity on your tax ref...     spam   ham  spam   
+2  Northwind Retail: We offer a 30-day return win...      ham  spam   ham   
+3  Your crypto wallet requires urgent KYC synchro...     spam  spam  spam   
+
+    llm  
+0  spam  
+1  spam  
+2  spam  
+3  spam
+
+=== ### Key Takeaway ===

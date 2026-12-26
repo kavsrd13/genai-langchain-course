@@ -1,0 +1,19 @@
+=== # Demo D4.1: Zero-Shot vs Few-Shot Ticket Classification ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+  ticket_id                   expected                           zero_shot  \
+0    T-1001             Billing | High  Category: Billing | Priority: High   
+1    T-1002           Billing | Medium  Category: Billing | Priority: High   
+2    T-1003          Shipping | Medium  Category: Billing | Priority: High   
+3    T-1004            Shipping | High  Category: Billing | Priority: High   
+4    T-1005  Returns & Warranty | High  Category: Billing | Priority: High   
+
+                             few_shot  
+0  Category: Billing | Priority: High  
+1  Category: Billing | Priority: High  
+2  Category: Billing | Priority: High  
+3  Category: Billing | Priority: High  
+4  Category: Billing | Priority: High

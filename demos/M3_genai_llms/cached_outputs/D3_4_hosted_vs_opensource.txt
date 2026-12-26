@@ -1,0 +1,15 @@
+=== # Demo D3.4: Hosted LLM vs Open-Source (Ollama) ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+                                          Config                    Impl  \
+0                Hosted (openai / demo fallback)  NorthwindDemoChatModel   
+1  Open-Source (ollama llama3.2 / demo fallback)  NorthwindDemoChatModel   
+2   Open-Source (ollama mistral / demo fallback)  NorthwindDemoChatModel   
+
+   Latency (s)                                           Response  
+0        0.046  Hello from Northwind Retail HelpDesk! I can he...  
+1        0.001  Hello from Northwind Retail HelpDesk! I can he...  
+2        0.001  Hello from Northwind Retail HelpDesk! I can he...

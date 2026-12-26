@@ -1,0 +1,13 @@
+=== # Demo D2.1: Supervised Learning — Customer Churn Classification ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+Accuracy : 0.960
+Precision: 1.000
+Recall   : 0.850
+
+--- Cell 4 Output ---
+C:\Users\kvsrd\AppData\Local\Temp\ipykernel_836\3409725229.py:6: UserWarning: FigureCanvasAgg is non-interactive, and thus cannot be shown
+  plt.show()

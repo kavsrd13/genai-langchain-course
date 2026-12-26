@@ -1,0 +1,11 @@
+=== # Demo D4.2: Persona & Context Injection ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+--- Generic Prompt ---
+ Hello from Northwind Retail HelpDesk! I can help you check order statuses, calculate refunds, and explain our shipping, warranty, and return policies.
+
+--- Persona + Context Prompt ---
+ Hello from Northwind Retail HelpDesk! I can help you check order statuses, calculate refunds, and explain our shipping, warranty, and return policies.

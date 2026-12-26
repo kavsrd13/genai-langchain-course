@@ -1,0 +1,22 @@
+=== # Demo D6.4: Multi-Agent Supervisor with LangGraph ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+
+>>> User: Where is my order 1042?
+[HUMAN] Where is my order 1042?
+[AI (orders)] [Orders Agent] Based on our Northwind Retail systems:
+- get_order_status: Order #1042 for Maya Patel: Status=In Transit, Carrier=Northwind Express, Tracking=NWE-88421042, Estimated Delivery=2026-12-28, Items=[Northwind Studio Bluetooth Speaker (x1), Braided USB-C Cable (2m) (x1)], Total=$138.00.
+
+Let me know if you need any additional help with your order or policy question!
+
+>>> User: How much refund will I get on a $120 item after 10 days?
+[HUMAN] How much refund will I get on a $120 item after 10 days?
+[AI (billing)] [Billing Agent] Based on our Northwind Retail systems:
+- calculate_refund: Eligible for card refund of $112.00 (standard 30-day return ($8.00 return shipping deducted)).
+
+Let me know if you need any additional help with your order or policy question!
+
+=== ## Comparing Multi-Agent Frameworks (Discussion) ===

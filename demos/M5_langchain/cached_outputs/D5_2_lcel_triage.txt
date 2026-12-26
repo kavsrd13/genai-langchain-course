@@ -1,0 +1,8 @@
+=== # Demo D5.2: LCEL Chain with Output Parsers ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+StrOutputParser output: Hello from Northwind Retail HelpDesk! I can help you check order statuses, calculate refunds, and explain our shipping, warranty, and return policies.
+Structured LCEL output: {'category': 'Billing', 'priority': 'High', 'next_action': 'Verify transaction ledger and issue refund if duplicate charge confirmed.'}

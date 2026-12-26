@@ -1,0 +1,24 @@
+=== # Demo D7.4: RAG Chain with Source Citations & Abstention Rule ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+C:\Users\kvsrd\AppData\Local\Temp\ipykernel_6376\3432259579.py:2: DeprecationWarning: `langchain-community` is being sunset and is no longer actively maintained. See https://github.com/langchain-ai/langchain-community/issues/674 for details and migration guidance toward standalone integration packages.
+  from langchain_community.document_loaders import PyPDFLoader, TextLoader
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\.venv\Lib\site-packages\tqdm\auto.py:21: TqdmWarning: IProgress not found. Please update jupyter and ipywidgets. See https://ipywidgets.readthedocs.io/en/stable/user_install.html
+  from .autonotebook import tqdm as notebook_tqdm
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 3289.47it/s]
+
+Q: Does Northwind sell customer personal data to advertisers?
+A: Customer personal data is encrypted at rest and never sold to third parties; deletion requests are fulfilled within 30 days. (Source: company_policy)
+Citations: ['privacy_policy.pdf (chunk 7)', 'privacy_policy.pdf (chunk 8)', 'it_security_policy.pdf (chunk 4)']
+
+Q: What is the minimum password length in corporate IT security?
+A: IT Security requires 14+ character passwords and multi-factor authentication (MFA) on all corporate accounts. (Source: company_policy)
+Citations: ['it_security_policy.pdf (chunk 3)', 'it_security_policy.pdf (chunk 4)', 'privacy_policy.pdf (chunk 8)']
+
+Q: What is on the Northwind headquarters cafeteria menu on Fridays?
+A: I don't know based on the provided context.
+Citations: ['hr_leave_policy.md (chunk 2)', 'loyalty_rewards_policy.md (chunk 5)', 'hr_leave_policy.md (chunk 0)']

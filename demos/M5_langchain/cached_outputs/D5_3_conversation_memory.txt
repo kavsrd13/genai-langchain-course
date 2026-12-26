@@ -1,0 +1,13 @@
+=== # Demo D5.3: Multi-Turn Conversation Memory (RunnableWithMessageHistory) ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+Turn 1: Of course! Your name is Maya, and we are checking on your order #1042.
+Turn 2: Of course! Your name is Maya, and we are checking on your order #1042.
+Stored messages in history: 4
+C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course\.venv\Lib\site-packages\IPython\core\interactiveshell.py:3823: LangChainDeprecationWarning: RunnableWithMessageHistory is deprecated. Use LangGraph's built-in persistence instead.
+  exec(code_obj, self.user_global_ns, self.user_ns)
+C:\Users\kvsrd\AppData\Local\Temp\ipykernel_39088\4197903115.py:11: LangChainDeprecationWarning: The class `InMemoryChatMessageHistory` was deprecated in LangChain 1.6.4 and will be removed in 2.0.0 See the short-term memory documentation for recommended alternatives: https://docs.langchain.com/oss/python/langchain/short-term-memory
+  store[session_id] = InMemoryChatMessageHistory()

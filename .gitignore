@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets & local environment
+.env
+*.env.local
+.streamlit/secrets.toml
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Generated vector stores & temp model artifacts
+chroma_db/
+faiss_index/
+*.joblib
+*.pkl
+*.db
+*.sqlite3
+temp_check_artifacts/
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,17 @@
+=== # Demo D2.4: End-to-End ML Lifecycle (Train, Save, Load, Predict) ===
+
+--- Cell 2 Output ---
+Course root: C:\Users\kvsrd\OneDrive\Desktop\FDE_demo\genai-langchain-course
+
+--- Cell 3 Output ---
+Test accuracy before saving: 0.933
+Saved model artifact to C:\Users\kvsrd\AppData\Local\Temp\northwind_churn_pipeline.joblib
+
+--- Cell 4 Output ---
+   tenure_months  monthly_spend  support_tickets  days_since_last_order  \
+0              3           45.0                5                     85   
+1             42          180.0                0                      7   
+
+   loyalty_member  churn_prob  predicted_churn  
+0               0         1.0                1  
+1               1         0.0                0
