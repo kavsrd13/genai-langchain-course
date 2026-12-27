@@ -1,4 +1,4 @@
-# GenAI: LLMs, LangChain Agents & RAG (16-Hour Course)
+# GenAI: LLMs, LangChain Agents & RAG
 
 Complete instructor demos, student starter/solution labs, automated `pytest` checks, and progressive **Northwind Retail HelpDesk Assistant** Streamlit applications.
 
