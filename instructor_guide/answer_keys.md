@@ -12,6 +12,14 @@ All solution notebooks live in `labs/solutions/` and are automatically verified 
 - **Key Solution:** `Pipeline([("scaler", StandardScaler()), ("clf", LogisticRegression(random_state=42))])`, evaluate accuracy/precision/recall, `joblib.dump`, `joblib.load`, and `.predict(new_rows)`.
 - **Discussion:** Why must `StandardScaler` live inside `Pipeline`? Saving a bare classifier without its scaler causes silent prediction errors in production.
 
+### `L2_2_mlflow_experiment_tracking.ipynb` (25 min)
+- **Key Solution:** `mlflow.set_tracking_uri(...)`, `mlflow.set_experiment("MLflow Churn Quickstart")`, `mlflow.sklearn.autolog(log_models=True)`, train `LogisticRegression` inside `mlflow.start_run()`, log `test_accuracy`, `test_precision`, `test_recall`, `test_f1`, and query back with `mlflow.search_runs()`.
+- **Discussion:** Contrast autologged training metrics vs explicit held-out test metrics; show students the live MLflow UI (`http://127.0.0.1:5000`).
+
+### `L2_3_flaml_automl_churn.ipynb` (30 min)
+- **Key Solution:** Run `flaml.AutoML().fit(...)` with `task="classification"`, `metric="f1"`, `time_budget=15`, `eval_method="holdout"`, `mlflow_logging=False`, then log `best_estimator`, test metrics (`test_f1`, `test_roc_auc`), `best_config.json`, `test_confusion_matrix.json`, `flaml_trials.log`, and the FLAML model (`mlflow.sklearn.log_model`).
+- **Discussion:** Why disable FLAML's internal `mlflow_logging` (`mlflow_logging=False`) when managing your own parent MLflow run? Prevents nested run/URI conflicts and lets you log held-out test metrics cleanly.
+
 ## Module 3
 - **`L3_1_token_counting_and_cost.ipynb` (15 min):** Uses `count_tokens()` and `estimate_cost()` with `MODEL_PRICING_PER_1M`. Highlight how system prompts repeated on every turn dominate scale costs.
 - **`L3_2_faq_semantic_search.ipynb` (20 min):** Embeds 8 FAQs with `all-MiniLM-L6-v2` and ranks via `cosine_similarity`. Note that `"cracked"` + `"postage"` matches `"damaged"` + `"return shipping"` even with zero exact keyword overlap.

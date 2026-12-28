@@ -68,13 +68,13 @@ Then set `PROVIDER=ollama` in `.env` and re-run `python setup_check.py`.
 | Module | Topic | Instructor Demos | Student Labs | Approx. Token Cost (`gpt-4o-mini`) |
 |---|---|---|---|---|
 | **M1** (1.0h) | Evolution of AI | `D1_1_spam_detection` | `L1_spam_comparison` | ~\$0.001 (0 with `ollama`/`demo`) |
-| **M2** (1.5h) | ML Paradigms | `D2_1` – `D2_4` | `L2_ml_classifier_lifecycle` | \$0.000 (classical ML / RL) |
+| **M2** (1.5h) | ML Paradigms | `D2_1` – `D2_4` | `L2_ml_classifier_lifecycle`, `L2_2_mlflow_experiment_tracking`, `L2_3_flaml_automl_churn` | \$0.000 (classical ML / RL / AutoML) |
 | **M3** (2.5h) | GenAI & LLMs | `D3_1` – `D3_5` | `L3_1` – `L3_3` | ~\$0.004 |
 | **M4** (2.5h) | Prompt Engineering | `D4_1` – `D4_5` | `L4_1` – `L4_3` | ~\$0.006 |
 | **M5** (3.0h) | LangChain & UI | `D5_1` – `D5_4` + `apps/helpdesk_chat` | `L5_1` – `L5_3` | ~\$0.005 |
 | **M6** (2.5h) | Agents & LangGraph | `D6_1` – `D6_4` | `L6_1` – `L6_3` | ~\$0.010 |
 | **M7** (3.0h) | RAG & Evaluation | `D7_1` – `D7_5` + `apps/helpdesk_rag` | `L7_1` – `L7_4` | ~\$0.012 |
-| **Total** | **16 Hours** | **28 Demo Notebooks** | **18 Labs (Starter + Solution)** | **< \$0.05 per student** |
+| **Total** | **16 Hours** | **28 Demo Notebooks** | **20 Labs (Starter + Solution)** | **< \$0.05 per student** |
 
 ### Launching the Streamlit Apps
 ```bash

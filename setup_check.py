@@ -28,6 +28,8 @@ REQUIRED_PACKAGES = [
     ("langchain_huggingface", "langchain-huggingface"),
     ("langgraph", "langgraph"),
     ("sklearn", "scikit-learn"),
+    ("mlflow", "mlflow"),
+    ("flaml", "flaml"),
     ("pandas", "pandas"),
     ("numpy", "numpy"),
     ("matplotlib", "matplotlib"),

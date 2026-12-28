@@ -83,6 +83,8 @@ MODULES = [
         ],
         "labs": [
             ("L2: ML Classifier Lifecycle", "30 min", "Train, evaluate, save with joblib, reload, and predict on 5 new customer rows.", "L2_ml_classifier_lifecycle.ipynb"),
+            ("L2.2: Experiment Tracking with MLflow", "25 min", "Track LogisticRegression churn runs, parameters, and metrics in MLflow and inspect them in the MLflow UI.", "L2_2_mlflow_experiment_tracking.ipynb"),
+            ("L2.3: AutoML with FLAML & MLflow", "30 min", "Run FLAML AutoML on customer_churn.csv and log best estimator, confusion matrix, trial logs, and model to MLflow.", "L2_3_flaml_automl_churn.ipynb"),
         ],
     },
     {
@@ -395,7 +397,7 @@ jupyter lab labs/starter/</pre>
 
     <div class="toolbar">
       <div class="filter-pills" id="filters">
-        <button class="filter-btn active" data-filter="ALL">All Modules (18 Exercises)</button>
+        <button class="filter-btn active" data-filter="ALL">All Modules (20 Exercises)</button>
         <button class="filter-btn" data-filter="M1">M1</button>
         <button class="filter-btn" data-filter="M2">M2</button>
         <button class="filter-btn" data-filter="M3">M3</button>

@@ -22,6 +22,9 @@ env/
 # Generated vector stores & temp model artifacts
 chroma_db/
 faiss_index/
+mlruns/
+mlartifacts/
+mlflow_tracking*.db
 *.joblib
 *.pkl
 *.db
