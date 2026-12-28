@@ -7836,6 +7836,45 @@ a.anchor-link {
 </div>
 </div>
 </div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1f80611">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Step-0:-First-Time-Setup-(Do-This-Once-Before-Running-Any-Cells)">Step 0: First-Time Setup (Do This Once Before Running Any Cells)<a class="anchor-link" href="#Step-0:-First-Time-Setup-(Do-This-Once-Before-Running-Any-Cells)">¶</a></h3><p>If you have not downloaded the course repository yet, open a terminal (<strong>PowerShell</strong> on Windows or <strong>Terminal</strong> on macOS/Linux) and run these commands from scratch:</p>
+<div class="highlight"><pre><span></span><span class="c1"># 1. Clone the repository from GitHub and enter the folder</span>
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/kavsrd13/genai-langchain-course.git
+<span class="nb">cd</span><span class="w"> </span>genai-langchain-course
+
+<span class="c1"># 2. Create and activate a Python 3.11+ virtual environment</span>
+<span class="c1"># Windows PowerShell:</span>
+python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+.<span class="se">\.</span>venv<span class="se">\S</span>cripts<span class="se">\A</span>ctivate.ps1
+<span class="c1"># macOS / Linux:</span>
+<span class="c1"># python3 -m venv .venv &amp;&amp; source .venv/bin/activate</span>
+
+<span class="c1"># 3. Install dependencies and create your local .env config</span>
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+cp<span class="w"> </span>.env.example<span class="w"> </span>.env<span class="w">      </span><span class="c1"># On Windows Command Prompt use: copy .env.example .env</span>
+
+<span class="c1"># 4. Generate synthetic datasets &amp; verify your environment</span>
+python<span class="w"> </span>data/generate_data.py
+python<span class="w"> </span>setup_check.py
+</pre></div>
+<p><strong>Working on this exercise:</strong></p>
+<ol>
+<li>Open <code>labs/starter/L5_2_conversation_memory.ipynb</code> in <strong>VS Code</strong> (select the <code>.venv</code> Python kernel) or launch <strong>JupyterLab</strong> (<code>jupyter lab labs/starter/L5_2_conversation_memory.ipynb</code>).</li>
+<li>Run each cell top-to-bottom (<code>Shift + Enter</code>) and complete every <code># TODO</code> block.</li>
+<li><strong>Save the notebook (<code>Ctrl+S</code> / <code>Cmd+S</code>)</strong> before running the final <strong>Check your work</strong> cell at the bottom!</li>
+</ol>
+<blockquote>
+<p><strong>No API key yet?</strong> Leave <code>PROVIDER=demo</code> in <code>.env</code> — every lab, agent, and RAG pipeline runs 100% offline with zero cost.</p>
+</blockquote>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=a8d2b8bc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">

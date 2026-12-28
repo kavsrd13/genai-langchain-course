@@ -104,6 +104,7 @@
       <p>Interactive student exercise pages, complete solution notebooks, and executed instructor demos covering classical ML through LangChain LCEL, LangGraph multi-agent supervisors, and Chroma/FAISS RAG.</p>
       <div class="hero-links">
         <a href="https://github.com/kavsrd13/genai-langchain-course" target="_blank" rel="noopener">GitHub Repository</a>
+        <a class="outline" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/deck.pptx" target="_blank" rel="noopener">Course Slides (deck.pptx)</a>
         <a class="outline" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/README.md" target="_blank" rel="noopener">Setup Guide (README)</a>
         <a class="outline" href="https://github.com/kavsrd13/genai-langchain-course/blob/main/instructor_guide/demo_scripts.md" target="_blank" rel="noopener">Instructor Scripts</a>
       </div>
@@ -111,6 +112,62 @@
   </header>
 
   <main class="container">
+    <section class="quickstart" style="margin: 24px 0 18px; border-left: 4px solid var(--primary);">
+      <div class="card-top" style="margin-bottom: 6px;">
+        <span class="pill pill-lab">Step 0 &middot; Start Here (First-Time Setup)</span>
+        <span class="pill pill-time">~5 min setup &middot; Works offline</span>
+      </div>
+      <h2 style="margin: 4px 0 8px;">New Student? Set Up Your Laptop from Scratch</h2>
+      <p style="margin: 0 0 12px; color: var(--muted);">Do these 6 steps once before starting Lab L1. You only need <strong>Python 3.11+</strong> and <strong>Git</strong> installed.</p>
+      <div class="filter-pills" style="margin-bottom: 10px;">
+        <button class="filter-btn active" type="button" onclick="showOsTab('win', this)">Windows (PowerShell)</button>
+        <button class="filter-btn" type="button" onclick="showOsTab('unix', this)">macOS / Linux</button>
+      </div>
+<pre id="setup-win"># 1. Clone the GitHub repository onto your laptop
+git clone https://github.com/kavsrd13/genai-langchain-course.git
+cd genai-langchain-course
+
+# 2. Create and activate a Python 3.11+ virtual environment
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+# 3. Install all course packages
+pip install -r requirements.txt
+
+# 4. Create your local config file (leave PROVIDER=demo for free offline mode, or add your API key)
+copy .env.example .env
+
+# 5. Generate synthetic course data and verify everything works
+python data\generate_data.py
+python setup_check.py
+
+# 6. Open the starter exercises in JupyterLab (or open this folder in VS Code)
+jupyter lab labs/starter/</pre>
+<pre id="setup-unix" style="display:none;"># 1. Clone the GitHub repository onto your laptop
+git clone https://github.com/kavsrd13/genai-langchain-course.git
+cd genai-langchain-course
+
+# 2. Create and activate a Python 3.11+ virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 3. Install all course packages
+pip install -r requirements.txt
+
+# 4. Create your local config file (leave PROVIDER=demo for free offline mode, or add your API key)
+cp .env.example .env
+
+# 5. Generate synthetic course data and verify everything works
+python data/generate_data.py
+python setup_check.py
+
+# 6. Open the starter exercises in JupyterLab (or open this folder in VS Code)
+jupyter lab labs/starter/</pre>
+      <p style="margin: 10px 0 0; font-size: 0.92rem; color: var(--muted);">
+        <strong>How every lab works:</strong> Open the notebook in <code>labs/starter/</code>, run cells top-to-bottom (<code>Shift+Enter</code>), complete the <code># TODO</code> cells, <strong>save (<code>Ctrl+S</code> / <code>Cmd+S</code>)</strong>, and run the final <strong>Check your work</strong> cell!
+      </p>
+    </section>
+
     <div class="toolbar">
       <div class="filter-pills" id="filters">
         <button class="filter-btn active" data-filter="ALL">All Modules (18 Exercises)</button>
@@ -488,18 +545,15 @@
         </section>
 
     <section class="quickstart">
-      <h2>Run Locally &amp; Launch the HelpDesk Streamlit Apps</h2>
-      <p>Everything runs locally on Windows, macOS, or Linux with Python 3.11+ (supports OpenAI, Azure OpenAI, Ollama, and zero-key Demo mode).</p>
-<pre>git clone https://github.com/kavsrd13/genai-langchain-course.git
-cd genai-langchain-course
-python -m venv .venv &amp;&amp; pip install -r requirements.txt
-cp .env.example .env
-python data/generate_data.py
-python setup_check.py
+      <h2>Verify Your Labs &amp; Launch the HelpDesk Streamlit Apps</h2>
+      <p>Once your setup from Step 0 is complete, run the automated lab check suite or launch either HelpDesk Streamlit app:</p>
+<pre># Run automated pytest checks against all lab solutions:
 pytest checks/ -v
 
-# Launch Module 5 HelpDesk Chat App or Module 7 Final Agent + RAG App:
+# Launch Module 5 HelpDesk Chat App (LCEL + Conversation Memory):
 streamlit run apps/helpdesk_chat/app.py
+
+# Launch Module 7 Final HelpDesk Assistant (Agent + Chroma Policy RAG):
 streamlit run apps/helpdesk_rag/app.py</pre>
     </section>
   </main>
@@ -532,14 +586,22 @@ streamlit run apps/helpdesk_rag/app.py</pre>
     }
 
     buttons.forEach(btn => {
+      if (!btn.dataset.filter) return;
       btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#filters .filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         activeMod = btn.dataset.filter;
         applyFilters();
       });
     });
     searchBox.addEventListener('input', applyFilters);
+
+    function showOsTab(os, clickedBtn) {
+      document.getElementById('setup-win').style.display = (os === 'win') ? 'block' : 'none';
+      document.getElementById('setup-unix').style.display = (os === 'unix') ? 'block' : 'none';
+      clickedBtn.parentElement.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      clickedBtn.classList.add('active');
+    }
   </script>
 </body>
 </html>
