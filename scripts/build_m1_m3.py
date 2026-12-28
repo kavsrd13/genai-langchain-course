@@ -445,7 +445,13 @@ def build_m1_m3_labs() -> list[Path]:
         "### Background\n"
         "Not every NLP task needs a frontier LLM. Rule-based filters are instant and free, classical ML learns "
         "patterns from labeled examples, and LLMs generalize zero-shot across tricky phrasing. In this lab you "
-        "will benchmark all three on 10 messages from `data/messages_spam.csv`."
+        "will benchmark all three on 10 messages from `data/messages_spam.csv`.\n\n"
+        "### Steps\n"
+        "1. Run the setup cells to split `data/messages_spam.csv` into `train_df` and `test_df` (10 messages).\n"
+        "2. Implement `rule_predict(text)` using `SPAM_WORDS`.\n"
+        "3. Fit `TfidfVectorizer` + `LogisticRegression` on `train_df` (`X_train = vectorizer.fit_transform(train_df[\"text\"])` and `clf.fit(X_train, train_df[\"label\"])`).\n"
+        "4. Implement `llm_predict(text, model)` using `get_llm()`.\n"
+        "5. Build `results_df` with predictions from all three methods, save (`Ctrl+S`), and run the check cell."
     )
     l1_setup = '''import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -464,10 +470,11 @@ def rule_predict(text: str) -> str:
     # Hint: check if any keyword in SPAM_WORDS appears in text.lower()
     return "ham"
 
-# TODO 2: Fit a TF-IDF + LogisticRegression model on train_df
+# Step 2: Fit a TF-IDF + LogisticRegression model on train_df
 vectorizer = TfidfVectorizer()
+X_train = vectorizer.fit_transform(train_df["text"])
 clf = LogisticRegression(random_state=42)
-# Hint: X_train = vectorizer.fit_transform(train_df["text"]) ; clf.fit(X_train, train_df["label"])
+clf.fit(X_train, train_df["label"])
 
 # TODO 3: Implement llm_predict(text, llm) returning "spam" or "ham"
 llm = get_llm(temperature=0.0)
@@ -480,7 +487,7 @@ results_df = pd.DataFrame({
     "text": test_df["text"],
     "true_label": test_df["label"],
     "rule_pred": [rule_predict(t) for t in test_df["text"]],
-    "ml_pred": ["ham"] * len(test_df),
+    "ml_pred": ["ham"] * len(test_df),  # Replace with clf.predict(vectorizer.transform(test_df["text"]))
     "llm_pred": [llm_predict(t) for t in test_df["text"]],
 })
 results_df'''

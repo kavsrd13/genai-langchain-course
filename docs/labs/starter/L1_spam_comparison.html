@@ -7833,6 +7833,13 @@ a.anchor-link {
 <li><strong>Objective:</strong> Compare keyword rules, a scikit-learn classifier, and an LLM prompt on 10 held-out messages.</li>
 </ul>
 <h3 id="Background">Background<a class="anchor-link" href="#Background">¶</a></h3><p>Not every NLP task needs a frontier LLM. Rule-based filters are instant and free, classical ML learns patterns from labeled examples, and LLMs generalize zero-shot across tricky phrasing. In this lab you will benchmark all three on 10 messages from <code>data/messages_spam.csv</code>.</p>
+<h3 id="Steps">Steps<a class="anchor-link" href="#Steps">¶</a></h3><ol>
+<li>Run the setup cells to split <code>data/messages_spam.csv</code> into <code>train_df</code> and <code>test_df</code> (10 messages).</li>
+<li>Implement <code>rule_predict(text)</code> using <code>SPAM_WORDS</code>.</li>
+<li>Fit <code>TfidfVectorizer</code> + <code>LogisticRegression</code> on <code>train_df</code> (<code>X_train = vectorizer.fit_transform(train_df["text"])</code> and <code>clf.fit(X_train, train_df["label"])</code>).</li>
+<li>Implement <code>llm_predict(text, model)</code> using <code>get_llm()</code>.</li>
+<li>Build <code>results_df</code> with predictions from all three methods, save (<code>Ctrl+S</code>), and run the check cell.</li>
+</ol>
 </div>
 </div>
 </div>
@@ -7934,10 +7941,11 @@ python<span class="w"> </span>setup_check.py
     <span class="c1"># Hint: check if any keyword in SPAM_WORDS appears in text.lower()</span>
     <span class="k">return</span> <span class="s2">"ham"</span>
 
-<span class="c1"># TODO 2: Fit a TF-IDF + LogisticRegression model on train_df</span>
+<span class="c1"># Step 2: Fit a TF-IDF + LogisticRegression model on train_df</span>
 <span class="n">vectorizer</span> <span class="o">=</span> <span class="n">TfidfVectorizer</span><span class="p">()</span>
+<span class="n">X_train</span> <span class="o">=</span> <span class="n">vectorizer</span><span class="o">.</span><span class="n">fit_transform</span><span class="p">(</span><span class="n">train_df</span><span class="p">[</span><span class="s2">"text"</span><span class="p">])</span>
 <span class="n">clf</span> <span class="o">=</span> <span class="n">LogisticRegression</span><span class="p">(</span><span class="n">random_state</span><span class="o">=</span><span class="mi">42</span><span class="p">)</span>
-<span class="c1"># Hint: X_train = vectorizer.fit_transform(train_df["text"]) ; clf.fit(X_train, train_df["label"])</span>
+<span class="n">clf</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">X_train</span><span class="p">,</span> <span class="n">train_df</span><span class="p">[</span><span class="s2">"label"</span><span class="p">])</span>
 
 <span class="c1"># TODO 3: Implement llm_predict(text, llm) returning "spam" or "ham"</span>
 <span class="n">llm</span> <span class="o">=</span> <span class="n">get_llm</span><span class="p">(</span><span class="n">temperature</span><span class="o">=</span><span class="mf">0.0</span><span class="p">)</span>
@@ -7950,7 +7958,7 @@ python<span class="w"> </span>setup_check.py
     <span class="s2">"text"</span><span class="p">:</span> <span class="n">test_df</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span>
     <span class="s2">"true_label"</span><span class="p">:</span> <span class="n">test_df</span><span class="p">[</span><span class="s2">"label"</span><span class="p">],</span>
     <span class="s2">"rule_pred"</span><span class="p">:</span> <span class="p">[</span><span class="n">rule_predict</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">test_df</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]],</span>
-    <span class="s2">"ml_pred"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ham"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">test_df</span><span class="p">),</span>
+    <span class="s2">"ml_pred"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"ham"</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">test_df</span><span class="p">),</span>  <span class="c1"># Replace with clf.predict(vectorizer.transform(test_df["text"]))</span>
     <span class="s2">"llm_pred"</span><span class="p">:</span> <span class="p">[</span><span class="n">llm_predict</span><span class="p">(</span><span class="n">t</span><span class="p">)</span> <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">test_df</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]],</span>
 <span class="p">})</span>
 <span class="n">results_df</span>
