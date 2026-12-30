@@ -1,0 +1,26 @@
+[
+  {
+    "username": "krishna",
+    "name": "Krishna",
+    "email": "krishna@wipro.com",
+    "city": "Bengaluru",
+    "service_tier": "Premium Platinum",
+    "account_status": "Active"
+  },
+  {
+    "username": "sarah",
+    "name": "Sarah",
+    "email": "sarah@wipro.com",
+    "city": "Chennai",
+    "service_tier": "Gold",
+    "account_status": "Active"
+  },
+  {
+    "username": "john",
+    "name": "John Doe",
+    "email": "john.doe@wipro.com",
+    "city": "Mumbai",
+    "service_tier": "Silver",
+    "account_status": "Suspended"
+  }
+]

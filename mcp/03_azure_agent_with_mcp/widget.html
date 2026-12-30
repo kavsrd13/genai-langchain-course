@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Service Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      
+      --gradient-clear: linear-gradient(135deg, #f59e0b, #eab308);
+      --gradient-cloudy: linear-gradient(135deg, #64748b, #94a3b8);
+      --gradient-rainy: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      --primary: #2563eb;
+    }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .weather-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 360px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: floatIn 0.5s ease-out;
+    }
+
+    .weather-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.03);
+    }
+
+    .location-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .city {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: #2563eb;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-transform: uppercase;
+    }
+
+    .temp-display {
+      text-align: center;
+      padding: 24px 0;
+      border-radius: 12px;
+      color: white;
+      margin-bottom: 16px;
+      font-weight: 800;
+      font-size: 42px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.2);
+    }
+
+    .details-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      border-bottom: 1px solid #f1f5f9;
+      padding: 8px 0;
+    }
+
+    .details-row:last-child {
+      border-bottom: none;
+    }
+
+    .val {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .support-alert {
+      margin-top: 16px;
+      background: #fffbeb;
+      border: 1px solid #fef3c7;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 11px;
+      color: #b45309;
+      line-height: 1.4;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    @keyframes floatIn {
+      from { transform: translateY(15px); opacity: 0; }
+      to   { transform: translateY(0);   opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="weather-card">
+    <div class="location-header">
+      <h3 class="city" id="weather-city">Loading Weather...</h3>
+      <span class="badge">Live telemetry</span>
+    </div>
+
+    <div class="temp-display" id="weather-temp-bg" style="background: var(--gradient-clear);">
+      <span id="weather-temp">--°C</span>
+    </div>
+
+    <div>
+      <div class="details-row">
+        <span>Condition</span>
+        <span class="val" id="weather-condition">--</span>
+      </div>
+      <div class="details-row">
+        <span>Wind Speed</span>
+        <span class="val" id="weather-wind">-- km/h</span>
+      </div>
+      <div class="details-row">
+        <span>SLA Status</span>
+        <span class="val" style="color: #059669;">✔️ Normal operation</span>
+      </div>
+    </div>
+
+    <div class="support-alert" id="weather-alert" style="display: none;">
+      ⚠️ <strong>Inclement Weather Alert:</strong> Outdoor conditions may affect connection stability in this area.
+    </div>
+  </div>
+
+  <script type="module">
+    function renderWeather(data) {
+      document.getElementById("weather-city").textContent = data.city || "Unknown City";
+      
+      const temp = data.temperature !== undefined ? data.temperature : 20;
+      document.getElementById("weather-temp").textContent = `${temp}°C`;
+      
+      const wind = data.wind !== undefined ? data.wind : 10;
+      document.getElementById("weather-wind").textContent = `${wind} km/h`;
+      
+      const cond = data.conditions || "Clear";
+      document.getElementById("weather-condition").textContent = cond;
+      
+      const tempBg = document.getElementById("weather-temp-bg");
+      const alertBox = document.getElementById("weather-alert");
+      
+      // Dynamic styling based on conditions
+      const cLower = cond.toLowerCase();
+      if (cLower.includes("rain") || cLower.includes("shower") || cLower.includes("thunderstorm")) {
+        tempBg.style.background = "var(--gradient-rainy)";
+        alertBox.style.display = "flex"; // Show alert for rain/storm
+      } else if (cLower.includes("cloud") || cLower.includes("overcast") || cLower.includes("fog")) {
+        tempBg.style.background = "var(--gradient-cloudy)";
+        alertBox.style.display = "none";
+      } else {
+        tempBg.style.background = "var(--gradient-clear)";
+        alertBox.style.display = "none";
+      }
+    }
+
+    // Check for Streamlit or test framework injected data first
+    if (window.MOCKED_TOOL_RESULT) {
+      renderWeather(window.MOCKED_TOOL_RESULT);
+    } else {
+      // Connect to MCP Host via ext-apps App SDK dynamically
+      import("https://esm.sh/@modelcontextprotocol/ext-apps@1.7.4")
+        .then(({ App }) => {
+          const app = new App({ name: "Weather Service Dashboard", version: "1.0.0" });
+          app.ontoolresult = (result) => {
+            const data = result.structuredContent;
+            if (data && data.widget === "weather") {
+              renderWeather(data);
+            }
+          };
+          app.connect();
+        })
+        .catch(err => console.error("Failed to load MCP App SDK:", err));
+    }
+  </script>
+</body>
+</html>

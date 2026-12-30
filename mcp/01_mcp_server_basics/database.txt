@@ -1,0 +1,26 @@
+=== BOOKS ===
+book_id=1, title=Python Basics, author=A. Gupta, category=Programming, available_copies=3
+book_id=2, title=Learning SQL, author=R. Sharma, category=Databases, available_copies=2
+book_id=3, title=Data Science 101, author=M. Khan, category=Data Science, available_copies=1
+book_id=4, title=Clean Code, author=R. Martin, category=Programming, available_copies=2
+book_id=5, title=AI for Beginners, author=S. Rao, category=Artificial Intelligence, available_copies=4
+book_id=6, title=Design Patterns, author=E. Gamma, category=Software Design, available_copies=1
+book_id=7, title=Effective Communication, author=N. Verma, category=Soft Skills, available_copies=3
+book_id=8, title=Statistics Made Simple, author=P. Iyer, category=Mathematics, available_copies=2
+book_id=9, title=Web Development Basics, author=T. Das, category=Web Development, available_copies=2
+book_id=10, title=Cloud Fundamentals, author=K. Sen, category=Cloud, available_copies=3
+
+=== MEMBERS ===
+member_id=1, name=Anita Kumar, email=anita@example.com
+member_id=2, name=Rahul Mehta, email=rahul@example.com
+member_id=3, name=Sana Ali, email=sana@example.com
+member_id=4, name=Vikram Rao, email=vikram@example.com
+member_id=5, name=Priya Nair, email=priya@example.com
+
+=== LOANS ===
+loan_id=1, book_id=1, member_id=1, borrow_date=2026-08-11, due_date=2026-08-25, status=active
+loan_id=2, book_id=3, member_id=2, borrow_date=2026-07-25, due_date=2026-08-08, status=active
+loan_id=3, book_id=2, member_id=3, borrow_date=2026-07-30, due_date=2026-08-13, status=returned
+loan_id=4, book_id=5, member_id=4, borrow_date=2026-08-04, due_date=2026-08-18, status=returned
+loan_id=5, book_id=9, member_id=5, borrow_date=2026-08-13, due_date=2026-08-27, status=active
+

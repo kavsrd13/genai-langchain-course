@@ -1,0 +1,9 @@
+========================================
+Ticket Number: TCK-1005
+Date Created: 2026-06-22 03:07:54 UTC
+Customer Name: Krishna
+Email: krishna@wipro.com
+City: Bengaluru
+Complaint Description: my laptop is not working so want to raise a complaint
+Status: Open (Pending Assignment)
+========================================
